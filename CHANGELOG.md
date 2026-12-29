@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-rc.4
+
+- Distinguish a missing Page from an incomplete response. Confirm original canonical references before blaming a rendered change.
+- Show the number of parameter filters, Page availability and response completeness in the shared OpenLinx queries.
+- Explain how to replace a manual installation without retaining files from older versions.
+
 ## 0.1.0-rc.3
 
 - Compare the HTML each client decoded before attributing missing elements to scripts. Check the position of essential markup in large responses.
