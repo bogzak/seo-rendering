@@ -14,6 +14,16 @@ The HTML links to `/fixed` and `/old` and declares `/list` as canonical. After t
 
 Compare destinations and declarations at each stage. The unchanged count hides a different product. Confirm the intended product with its ID, then test direct access to it and the next page. If both must be discoverable without interaction, verify both routes in a fresh session before clicking. Retain the working link to `/fixed` and check for a single intended canonical. The browser test alone cannot identify the URL chosen by a search engine.
 
+## The same 200 response produces different documents
+
+In a local test, two consecutive gzip members carried one 500-byte HTML document. OpenLinx 0.1.0rc1 read all 500 bytes. Chromium 159 exposed only the first 101 bytes, even with JavaScript disabled. Both links, the canonical and the robots tag were in the missing portion. Packaging the same HTML as one member restored all four. Switching back reproduced the loss.
+
+If a document ends early, have the delivery team compare the uncompressed control and a single gzip member at the same URL. Repeat through the actual cache or CDN, checking the last expected element. Keep the result specific to the tested clients. This test gives no evidence about a search engine's fetch.
+
+## A relative link moves with the base
+
+The attribute stays `href="sku7"`. The base path changes from `/winter/` in the response to `/spring/` after load and `/summer/` after a key press. The same link now leads to three different addresses across the test. A relative canonical moves too. Check which season the page should represent on a fresh visit. Verify the link, the canonical and a working root-relative help link at each stage.
+
 ## A link copied from the application loses the item
 
 Selecting a chair updates the address to `/items/41`. A clean visit redirects to the catalog, and an unknown item returns a blank 200. Give the router owner two controls. A valid deep link must resolve its intended object on first load, refresh and back navigation. An invalid item should return the intended missing-item state and appropriate HTTP response. Test server rewrites apart from transitions inside the app. A working click does not establish a working entry URL.

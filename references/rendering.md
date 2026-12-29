@@ -18,7 +18,16 @@ Repeat mobile and desktop with the same product, language, market, user state an
 - **Missing or replaced after startup.** Compare network status, CSP and blocked dependencies, script errors, hydration, state resets and readiness. Inspect initial, updated and restored canonical and robots values. Check deep URLs for a correct response on direct request, reload, back navigation and an unknown item. Do not turn every error into a successful empty shell.
 - **Only a performance complaint.** Use a browser trace and field evidence for the claimed unit and time range. Crawl duration, download size and response time cannot establish LCP, INP or CLS.
 
+## When the crawler and browser disagree
+
+Hold location and device fixed while comparing cached and uncached responses. Repeat that comparison in each affected location. When both clients decode the same complete HTML, compare how each parses it with scripts disabled before investigating startup code.
+
+- **The document ends early.** Compare the response bytes decoded by the browser and the crawler for the same variant. Repeat with scripts disabled. Record Content-Encoding, status and a marker near the end. [Resource Timing](https://www.w3.org/TR/resource-timing/) separates encoded and decoded body sizes. Cross-origin restrictions can hide both. Verify the body itself before reporting a missing element.
+- **A link still looks the same.** Capture the literal `getAttribute("href")`, `document.baseURI` and [resolved link URL](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAnchorElement/href) in each state. Compare the requested destination and the final response. A changed `base` can move several relative targets, including the canonical, without changing their attributes. Retest the shared component and a control link.
+
 ## Check the relevant engine
+
+For large HTML responses, [Googlebot for Search](https://developers.google.com/search/docs/crawling-indexing/googlebot?hl=en) fetches up to 2 MB measured before compression, [including HTTP response headers](https://developers.google.com/search/blog/2026/03/crawler-blog-post). Locate the complete element in the decoded source bytes. Exclude text inside comments. Character counts, compressed size and a serialized DOM can all give misleading positions. Leave close calls open when header size or the exact variant is unknown. Check critical content and links early in the response. Apply this limit only to the documented client and resource type.
 
 For [Google mobile-first indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing), compare equivalent primary content, meaningful headings, metadata, structured data, media, links, crawler permissions and directives. Layout may differ. With separate mobile URLs test corresponding paths, status, redirects, alternate links and canonical pairing. For [JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) verify the document and required resources are crawlable. A source `noindex` can prevent rendering. If the agreed page should be indexable, remove the unintended block at its source and check the response headers too. Avoid relying on script removal. Prefer resilient HTML or hydration over long-term [bot-specific rendering](https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering).
 
@@ -26,10 +35,14 @@ For [Yandex mobile support](https://yandex.ru/support/webmaster/ru/recommendatio
 
 ## Optional OpenLinx sample
 
+For a document that ends early, compare `urls.transferred_bytes`, `size_bytes`, `content_encoding`, `body_truncated`, `parsed` and `parse_error` with the browser capture for the same response. A Page row can exist even when parsing failed. A crawler's complete read only describes that client. Check the original response fields for repeated X-Robots-Tag values.
+
 Check [scope and fields](openlinx.md). Start with one URL per template and an unaffected control, plus any missing high-priority pages from a separate inventory. Keep exact variants for matching to the same browser visit. This query includes failed requests so a missing page row will be visible.
 
 ```sql
 SELECT u.id, u.url, u.fetch_state, u.skip_reason, u.status_code, u.parsed,
+       u.parse_error, u.transferred_bytes, u.size_bytes, u.content_encoding,
+       (p.url_id IS NOT NULL) AS has_page,
        u.body_truncated, u.response_time_ms, p.title_1, p.h1_1, p.word_count,
        p.meta_robots_noindex, p.x_robots_tag_noindex, p.canonical_url,
        p.mobile_alternate_link, p.unique_outlinks, p.unique_js_outlinks

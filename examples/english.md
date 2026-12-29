@@ -6,6 +6,12 @@
 
 Locate the triggering request. Check whether each field was already in the document and which controls remain usable.
 
+## The same links lead to different products
+
+> Our crawl shows two links. The browser also shows two, with the same href attributes, but it opens another season. Where do we look first?
+
+Compare the delivered HTML, document base and resolved URLs before and after the season switch. Check the canonical and a working link to help.
+
 ## The group is red
 
 > PSI gives the origin a pass. Our mobile Search Console group has INP of 510 ms. Which product is slow?
