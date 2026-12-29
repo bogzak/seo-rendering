@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Rendering & Web Vitals"
+  short_description: "Check rendering, mobile pages and Core Web Vitals"
+  default_prompt: "Use $seo-rendering to check how the main content loads on mobile and distinguish rendering problems from delays in interaction."
