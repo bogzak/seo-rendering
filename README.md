@@ -6,7 +6,7 @@ Find when a mobile page loses its offer, what a direct visit can reach, or which
 
 > Compare the mobile product before and after the latest release. Which elements need a click to load? Does the performance report cover that URL? Give the developer a retest.
 
-[Examples](examples/english.md) · [Audit guide](references/rendering.md)
+[Examples](examples/english.md) · [Audit guide](references/rendering.md) · [Browse all SEO skills for Google and Yandex](https://github.com/bogzak/seo-skills)
 
 ## Install
 
