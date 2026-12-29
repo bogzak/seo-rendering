@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-rc.5
+
+- Separate HTML parsing from script execution when a canonical appears inside `noscript`. Compare node types and trace early changes even when the final HTML looks identical.
+- Preserve the document's base URL policy when testing whether a script changed a destination.
+
 ## 0.1.0-rc.4
 
 - Distinguish a missing Page from an incomplete response. Confirm original canonical references before blaming a rendered change.

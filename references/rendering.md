@@ -20,10 +20,13 @@ Repeat mobile and desktop with the same product, language, market, user state an
 
 ## When the crawler and browser disagree
 
-Hold location and device fixed while comparing cached and uncached responses. Repeat that comparison in each affected location. When both clients decode the same complete HTML, compare how each parses it with scripts disabled before investigating startup code.
+Hold location and device fixed while comparing cached and uncached responses. Repeat that comparison in each affected location. Start with the decoded response. Then check where the browser placed each element and when it changed.
 
 - **The document ends early.** Compare the response bytes decoded by the browser and the crawler for the same variant. Repeat with scripts disabled. Record Content-Encoding, status and a marker near the end. [Resource Timing](https://www.w3.org/TR/resource-timing/) separates encoded and decoded body sizes. Cross-origin restrictions can hide both. Verify the body itself before reporting a missing element.
 - **A link still looks the same.** Capture the literal `getAttribute("href")`, `document.baseURI` and [resolved link URL](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAnchorElement/href) in each state. Compare the requested destination and the final response. A changed `base` can move several relative targets, including the canonical, without changing their attributes. Retest the shared component and a control link.
+- **The difference involves `noscript`.** Switching JavaScript off changes [how the browser parses the head](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inhead) even on pages with no scripts. Record each node's type, parent and selector match. [Serialized HTML](https://html.spec.whatwg.org/multipage/parsing.html#serialising-html-fragments) can look identical for a text node and a real link. An early script can also finish before `DOMContentLoaded`.
+
+If the cause is disputed, serve the same bytes on an isolated test copy. Compare scripting off, scripting on with page code blocked, and an ordinary visit. Verify the block and trace any change in the ordinary visit. Preserve the existing policies. If using Content Security Policy (CSP), [add a separate enforced policy](https://www.w3.org/TR/CSP3/#multiple-policies). Check [event handlers](https://www.w3.org/TR/CSP3/#directive-script-src-attr) as well as script elements. Replacing a [base URL restriction](https://www.w3.org/TR/CSP3/#directive-base-uri) can change the destination by itself. A blanket block cannot identify which of several scripts made an edit.
 
 ## Check the relevant engine
 

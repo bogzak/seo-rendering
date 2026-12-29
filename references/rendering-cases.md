@@ -20,6 +20,18 @@ In a local test, two consecutive gzip members carried one 500-byte HTML document
 
 If a document ends early, have the delivery team compare the uncompressed control and a single gzip member at the same URL. Repeat through the actual cache or CDN, checking the last expected element. Keep the result specific to the tested clients. This test gives no evidence about a search engine's fetch.
 
+## Who created the canonical?
+
+A local page serves `<noscript><link rel="canonical" href="/item"></noscript>` inside the head. An inline script replaces the contents of `noscript` with a link. On an isolated copy, add a separate `Content-Security-Policy: script-src 'none'` header for the first two visits. All three visits give the same `outerHTML`. Inspect the child of `noscript` after load.
+
+| Visit | Child | What happened |
+|---|---|---|
+| JavaScript off, extra policy present | `LINK` | The parser created the link. |
+| JavaScript on, same policy | `#text` | The browser reported that the only inline script was blocked. The selector matched no link. |
+| JavaScript on, no extra policy | `LINK` | The script logged `#text -> LINK` before `DOMContentLoaded`. |
+
+The first pair isolates the parser setting. The last pair tests execution. If only the first and last snapshots are available, leave authorship open. For a page that needs a consistent declaration, have the template owner put one intended canonical directly in the valid head, outside `noscript`. Retest the initial response, the loaded document and an unaffected page. Check search engine selection separately.
+
 ## A relative link moves with the base
 
 The attribute stays `href="sku7"`. The base path changes from `/winter/` in the response to `/spring/` after load and `/summer/` after a key press. The same link now leads to three different addresses across the test. A relative canonical moves too. Check which season the page should represent on a fresh visit. Verify the link, the canonical and a working root-relative help link at each stage.
